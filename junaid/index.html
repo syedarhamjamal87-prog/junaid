@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday, Brother</title>
+<meta name="description" content="A four-slide birthday surprise for a brother, with a 3D gift box, a cake with candles you can blow out, a photo gallery and a golden finale. It is dark navy, purple and gold, with fireworks, confetti, hearts and a music-box birthday tune.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Poppins:wght@300;400;600&display=swap">
+<style>
+:root{--navy:#0b1033;--black:#04040c;--purple:#7c3aed;--violet:#b794ff;--gold:#f6c453;--gold2:#fff1b8;--rose:#ff6fa5;--text:#f7f2ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body,#root{height:100%}
+body{background:var(--black);color:var(--text);font-family:Poppins,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.boot{display:grid;place-items:center;height:100%;font-size:1.1rem;color:var(--gold)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+
+.app{position:fixed;inset:0;overflow:hidden}
+.bg{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.bg.on{opacity:1}
+.bg0{background:radial-gradient(circle at 50% 55%,#35186e 0,transparent 55%),linear-gradient(180deg,#04040c,#0b1033 70%,#160a35)}
+.bg1{background:radial-gradient(circle at 15% 15%,#7c3aed88 0,transparent 45%),radial-gradient(circle at 85% 30%,#d946a855 0,transparent 40%),linear-gradient(160deg,#10134a,#1b0b45 55%,#07061a)}
+.bg2{background:radial-gradient(ellipse at 50% 0,#f6a93b33 0,transparent 55%),radial-gradient(circle at 80% 90%,#6d28d966 0,transparent 50%),linear-gradient(180deg,#1a0f2e,#0c0a24)}
+.bg3{background:radial-gradient(circle at 50% 70%,#f6c45340 0,transparent 50%),radial-gradient(circle at 50% 20%,#4c1d9555 0,transparent 55%),#030308}
+canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+canvas.back{z-index:1}canvas.front{z-index:6}
+
+.stage{position:absolute;inset:0 0 76px 0;z-index:3;overflow-y:auto;overflow-x:hidden}
+.slide{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:64px 18px 24px;gap:18px}
+
+.title{font-family:'Playfair Display',Georgia,serif;font-weight:800;line-height:1.1;font-size:clamp(2.2rem,8vw,4.6rem);text-wrap:balance}
+.script{font-family:'Great Vibes',cursive;color:var(--gold);font-size:clamp(1.7rem,5.5vw,2.6rem);line-height:1.2}
+.sub{font-weight:300;font-size:clamp(1rem,3.6vw,1.3rem);color:#d9ccff}
+.shimmer{background:linear-gradient(100deg,#b8862b 0,#f6c453 25%,#fffbe6 45%,#f6c453 65%,#b8862b 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite;filter:drop-shadow(0 0 18px #f6c45366)}
+@keyframes shine{to{background-position:-220% center}}
+
+.glow-btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:99px;font-weight:600;color:#1a0b2e;background:linear-gradient(100deg,#ffd978,#f6c453 40%,#ffaed0);box-shadow:0 0 22px #f6c45388,0 0 60px #7c3aed66;animation:pulse 2.2s ease-in-out infinite;transition:transform .2s}
+.glow-btn:hover{transform:translateY(-3px) scale(1.04)}
+.glow-btn:active{transform:scale(.97)}
+.glow-btn:disabled{opacity:.6;cursor:default}
+@keyframes pulse{50%{box-shadow:0 0 36px #f6c453cc,0 0 90px #7c3aedaa}}
+.glass{background:linear-gradient(145deg,#ffffff17,#ffffff07);border:1px solid #ffffff26;backdrop-filter:blur(12px);border-radius:24px;box-shadow:0 20px 60px #0007,inset 0 1px 0 #fff3}
+
+/* 3D gift box */
+.scene{--s:clamp(130px,38vw,190px);width:var(--s);height:calc(var(--s) * 1.25);perspective:900px;margin:18px 0 26px;position:relative}
+.floaty{width:100%;height:100%;transform-style:preserve-3d;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -14px}}
+.cube{position:absolute;left:0;bottom:0;width:var(--s);height:var(--s);transform-style:preserve-3d;transform:rotateX(-18deg) rotateY(-35deg);animation:sway 6s ease-in-out infinite}
+@keyframes sway{50%{transform:rotateX(-18deg) rotateY(-55deg)}}
+.face{position:absolute;inset:0;background:linear-gradient(90deg,transparent 41%,#b8862b 41%,#ffe9a3 50%,#b8862b 59%,transparent 59%),linear-gradient(150deg,#8b5cf6,#3b1480);border:1px solid #ffffff30}
+.f1{transform:translateZ(calc(var(--s)/2))}
+.f2{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+.f3{transform:rotateY(90deg) translateZ(calc(var(--s)/2));filter:brightness(.7)}
+.f4{transform:rotateY(-90deg) translateZ(calc(var(--s)/2));filter:brightness(.7)}
+.f5{transform:rotateX(-90deg) translateZ(calc(var(--s)/2));background:radial-gradient(#fff7cf,#f6c453 45%,#3b1480)}
+.lid{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,-.5,.3,1),opacity .5s .5s}
+.lid i{position:absolute;left:-5%;width:110%;height:22%;top:-7%;background:linear-gradient(90deg,transparent 42%,#f6c453 42%,#fff1b8 50%,#f6c453 58%,transparent 58%),linear-gradient(#a78bfa,#6d28d9);border:1px solid #ffffff40}
+.lid i:nth-child(1){transform:translateZ(calc(var(--s)*.55))}
+.lid i:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--s)*.55))}
+.lid i:nth-child(3){transform:rotateY(90deg) translateZ(calc(var(--s)*.55));filter:brightness(.75)}
+.lid i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--s)*.55));filter:brightness(.75)}
+.lid b{position:absolute;left:-5%;top:-5%;width:110%;height:110%;transform:rotateX(90deg) translateZ(calc(var(--s)*.57));background:linear-gradient(90deg,transparent 43%,#f6c453 43%,#fff1b8 50%,#f6c453 57%,transparent 57%),linear-gradient(0deg,transparent 43%,#f6c453 43%,#f6c453 57%,transparent 57%),#8b5cf6}
+.bow{position:absolute;left:50%;top:50%;transform-style:preserve-3d;transform:translate3d(-50%,calc(var(--s)*-.82),0)}
+.bow span{position:absolute;width:calc(var(--s)*.3);height:calc(var(--s)*.22);border:9px solid var(--gold);border-radius:60% 60% 10% 60%;bottom:0;right:0;box-shadow:0 0 14px #f6c45399}
+.bow span+span{right:auto;left:0;border-radius:60% 60% 60% 10%}
+.open .lid{transform:translate3d(30%,-95%,0) rotateZ(38deg);opacity:0}
+.beam{position:absolute;left:50%;bottom:50%;width:180%;height:150%;translate:-50% 0;background:linear-gradient(to top,#ffe9a3cc,transparent 75%);clip-path:polygon(35% 100%,65% 100%,100% 0,0 0);opacity:0;transition:opacity .5s .2s;pointer-events:none}
+.open .beam{opacity:1}
+
+/* cake */
+.cake{position:relative;width:min(300px,82vw);display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 18px 30px #0009)}
+.cake.giant{width:min(420px,92vw)}
+.candles{display:flex;gap:9%;width:52%;justify-content:center;align-items:flex-end;height:62px;margin-bottom:-6px;position:relative;z-index:2}
+.candle{width:10px;height:36px;border-radius:4px;position:relative;background:repeating-linear-gradient(45deg,#fff 0 5px,#f6c453 5px 10px)}
+.flame{position:absolute;left:50%;bottom:38px;width:13px;height:22px;margin-left:-6.5px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(ellipse at 50% 75%,#fff 0 18%,#ffd34d 40%,#ff7a1a 75%);box-shadow:0 0 18px 7px #ffb02e99;transform-origin:50% 100%;animation:flick .35s ease-in-out infinite alternate;transition:opacity .3s}
+@keyframes flick{to{transform:scale(.88,1.12) rotate(5deg)}}
+.out .flame{opacity:0;animation:none}
+.tier{position:relative;border-radius:50%/14px;border-radius:16px 16px 10px 10px;height:62px;margin-top:-4px;background:linear-gradient(90deg,#3b1480,#8b5cf6 45%,#4c1d95)}
+.tier::before{content:"";position:absolute;left:-2px;right:-2px;top:-3px;height:22px;border-radius:16px 16px 0 0;background:radial-gradient(circle at 12px 8px,#fff1b8 13px,transparent 14px) 0 4px/30px 30px repeat-x,linear-gradient(#fff6d6,#fff1b8) top/100% 10px no-repeat}
+.tier::after{content:"";position:absolute;left:8%;right:8%;bottom:13px;height:7px;background:radial-gradient(circle,#f6c453 3px,transparent 3.5px) 0 0/18px 7px repeat-x}
+.t1{width:54%}.t2{width:76%}.t3{width:96%}
+.giant .tier{height:72px}
+.gold .tier{background:linear-gradient(90deg,#080818,#24205c 45%,#0c0a24);border-bottom:3px solid var(--gold)}
+.plate{width:110%;height:14px;border-radius:50%;background:linear-gradient(90deg,#8a6420,#fff1b8,#8a6420);box-shadow:0 0 40px #f6c45388}
+
+.balloon{position:absolute;bottom:-160px;width:54px;height:68px;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;animation:rise linear infinite;z-index:2;pointer-events:none;opacity:.85}
+.balloon::before{content:"";position:absolute;left:12px;top:11px;width:11px;height:18px;border-radius:50%;background:#fff7;rotate:30deg}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:80px;background:#fff5}
+@keyframes rise{50%{translate:22px -60vh}to{translate:-8px calc(-100vh - 260px)}}
+
+/* gallery */
+.lights{display:flex;justify-content:space-between;width:min(880px,96%);border-top:1px solid #f6c45366}
+.lights i{width:8px;height:11px;border-radius:50%;background:#ffe9a3;box-shadow:0 0 12px 4px #f6c45388;animation:twinkle 1.6s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.35}}
+.gallery{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:900px;perspective:900px}
+.polaroid{position:relative;width:clamp(112px,28vw,156px);background:#fffaf0;color:#3a2a55;padding:8px 8px 4px;border-radius:6px;box-shadow:0 14px 30px #0009,0 0 24px #f6c45333;rotate:var(--r);transition:rotate .3s,scale .3s}
+.polaroid:hover{rotate:0deg;scale:1.07;z-index:2}
+.shot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:3px;background:linear-gradient(150deg,#2b1b5c,#6d3fc0);color:#fff1b8;font-size:.75rem}
+.shot img{width:100%;height:100%;object-fit:cover}
+.cap{font-family:'Great Vibes',cursive;font-size:1.2rem;white-space:nowrap}
+.remove{position:absolute;top:-9px;right:-9px;width:28px;height:28px;border-radius:50%;background:#1a0b2e;color:#fff;display:grid;place-items:center;border:1px solid var(--gold)}
+.message{max-width:640px;padding:22px 24px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:clamp(1rem,3.6vw,1.2rem);line-height:1.75}
+.note{font-size:.75rem;color:#bfb3dd}
+
+/* controls */
+.round{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#ffffff14;border:1px solid #ffffff30;backdrop-filter:blur(8px)}
+.round:disabled{opacity:.3;cursor:default}
+.mute{position:absolute;top:12px;right:12px;z-index:8}
+.nav{position:absolute;left:0;right:0;bottom:0;height:76px;z-index:8;display:flex;align-items:center;justify-content:center;gap:22px}
+.dots{display:flex;gap:6px;align-items:center}
+.dot{height:30px;padding:0 2px;display:flex;align-items:center}
+.dot i{display:block;width:12px;height:8px;border-radius:9px;background:#ffffff38;transition:all .4s}
+.dot.done i{background:var(--violet)}
+.dot.on i{width:36px;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.count{position:absolute;top:24px;left:18px;z-index:8;font-size:.75rem;letter-spacing:.2em;color:#cbbdf0}
+.enter{animation:enter .7s ease both}
+@keyframes enter{from{opacity:0;transform:translateY(26px) scale(.97)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.balloon{display:none}}
+.slide{position:relative;overflow:hidden}
+.slide>*:not(.balloon){position:relative;z-index:3}
+.balloon{z-index:0}
+.scene{margin-top:52px}
+.cap{white-space:normal;line-height:1.15;padding:3px 0}
+</style>
+</head>
+<body>
+<div id="root"><p class="boot">Wrapping your surprise… 🎁</p></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+  window.react = window.React;
+  (function () {
+    var j = function (t, p, k) { return React.createElement(t, k === undefined ? p : Object.assign({}, p, { key: k })); };
+    window.jsxRuntime = { jsx: j, jsxs: j, Fragment: React.Fragment };
+  })();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@11.11.17/dist/framer-motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide-react@0.460.0/dist/umd/lucide-react.min.js"></script>
+<script>
+"use strict";
+const { useState, useEffect, useRef } = React;
+const PHOTOS = [
+    "WhatsApp Image 2026-12-27 at 4.01.37 PM.jpeg",
+    "WhatsApp Image 2026-12-27 at 4.01.37 PM (1).jpeg",
+    "WhatsApp Image 2026-12-27 at 4.01.37 PM (2).jpeg",
+    "WhatsApp Image 2026-12-27 at 4.01.38 PM.jpeg",
+    "WhatsApp Image 2026-12-27 at 4.01.38 PM (1).jpeg"
+];
+const CAPTIONS = ["My bro ❤️", "Partner in crime", "Forever friend", "My support", "Blessing"];
+const hasMotion = !!(window.Motion && window.Motion.motion);
+const plain = (Tag) => ({ initial, animate, exit, transition, variants, custom, whileHover, whileTap, whileInView, className = "", ...rest }) => React.createElement(Tag, { className: className + " enter", ...rest });
+const M = hasMotion ? window.Motion.motion : { div: plain("div"), h1: plain("h1"), p: plain("p") };
+const Presence = hasMotion ? window.Motion.AnimatePresence : ({ children }) => React.createElement(React.Fragment, null, children);
+const L = window.LucideReact || {};
+const icon = (name, fallback) => L[name] ? React.createElement(L[name], { size: 20, "aria-hidden": true }) : React.createElement("span", { "aria-hidden": "true" }, fallback);
+
+/* Music box */
+const NOTES = [[392, .75], [392, .25], [440, 1], [392, 1], [523, 1], [494, 2], [392, .75], [392, .25], [440, 1], [392, 1], [587, 1], [523, 2],
+    [392, .75], [392, .25], [784, 1], [659, 1], [523, 1], [494, 1], [440, 2], [698, .75], [698, .25], [659, 1], [523, 1], [587, 1], [523, 3]];
+const music = {
+    ctx: null, out: null, timer: null,
+    start(muted) {
+        try {
+            if (!this.ctx) {
+                this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                this.out = this.ctx.createGain();
+                this.out.connect(this.ctx.destination);
+                this.loop();
+            }
+            this.ctx.resume();
+            this.mute(muted);
+        }
+        catch (e) { }
+    },
+    tone(f, t, len, vol) {
+        const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = "sine";
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+        o.connect(g);
+        g.connect(this.out);
+        o.start(t);
+        o.stop(t + len + 0.05);
+    },
+    loop() {
+        const beat = 0.48;
+        let t = this.ctx.currentTime + 0.1;
+        NOTES.forEach(([f, d], i) => {
+            this.tone(f, t, d * beat + 0.6, 0.16);
+            this.tone(f * 2, t, d * beat, 0.04);
+            if (i % 3 === 2)
+                this.tone(f / 4, t, beat * 2.5, 0.09);
+            t += d * beat;
+        });
+        this.timer = setTimeout(() => this.loop(), (t - this.ctx.currentTime + 1.2) * 1000);
+    },
+    mute(m) { if (this.out)
+        this.out.gain.value = m ? 0 : 1; },
+};
+
+/* Particle effects */
+const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const GOLD = ["#f6c453", "#ffe9a3", "#fff8dc", "#e0a526"];
+const PARTY = ["#f6c453", "#b794ff", "#ff6fa5", "#5eead4", "#ffffff"];
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const bus = { bits: [] };
+function confetti(x, y, n = 140, colors = PARTY) {
+    if (still)
+        return;
+    for (let i = 0; i < n; i++) {
+        const a = Math.random() * Math.PI * 2, s = 3 + Math.random() * 10;
+        bus.bits.push({ k: "c", x: x * innerWidth, y: y * innerHeight, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 5,
+            life: 130 + Math.random() * 60, color: pick(colors), r: 4 + Math.random() * 5, spin: Math.random() * 6 });
+    }
+}
+function firework(colors) {
+    if (still)
+        return;
+    const x = (0.1 + Math.random() * 0.8) * innerWidth, y = (0.08 + Math.random() * 0.4) * innerHeight, color = pick(colors);
+    for (let i = 0; i < 70; i++) {
+        const a = (i / 70) * Math.PI * 2, s = 1.5 + Math.random() * 4;
+        bus.bits.push({ k: "f", x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 55 + Math.random() * 30, color, r: 2.2 });
+    }
+}
+function heart(ctx, x, y, r) {
+    ctx.beginPath();
+    ctx.moveTo(x, y + r);
+    ctx.bezierCurveTo(x - r * 2, y - r * .4, x - r * .6, y - r * 1.6, x, y - r * .5);
+    ctx.bezierCurveTo(x + r * .6, y - r * 1.6, x + r * 2, y - r * .4, x, y + r);
+    ctx.fill();
+}
+function Effects({ slide }) {
+    const back = useRef(null), front = useRef(null), current = useRef(slide);
+    current.current = slide;
+    useEffect(() => {
+        const b = back.current.getContext("2d"), f = front.current.getContext("2d");
+        let raf, frame = 0, stars = [];
+        const size = () => {
+            const d = Math.min(devicePixelRatio || 1, 2);
+            [[back.current, b], [front.current, f]].forEach(([c, x]) => { c.width = innerWidth * d; c.height = innerHeight * d; x.setTransform(d, 0, 0, d, 0, 0); });
+            stars = Array.from({ length: innerWidth < 640 ? 60 : 130 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: Math.random() * 1.6 + .3, p: Math.random() * 6 }));
+        };
+        size();
+        addEventListener("resize", size);
+        const tick = () => {
+            const s = current.current;
+            frame++;
+            b.clearRect(0, 0, innerWidth, innerHeight);
+            f.clearRect(0, 0, innerWidth, innerHeight);
+            stars.forEach((st) => {
+                b.globalAlpha = still ? .6 : .35 + .65 * Math.abs(Math.sin(frame / 50 + st.p));
+                b.fillStyle = s === 3 ? "#ffe9a3" : "#ffffff";
+                b.beginPath();
+                b.arc(st.x, st.y, st.r, 0, 7);
+                b.fill();
+            });
+            if (s === 1 && frame % 55 === 0)
+                firework(PARTY);
+            if (s === 3 && frame % 32 === 0)
+                firework(GOLD);
+            if (s === 3 && frame % 9 === 0)
+                confetti(Math.random(), -0.05, 2, GOLD);
+            if (!still && (s === 3 ? frame % 14 === 0 : s === 2 && frame % 45 === 0))
+                bus.bits.push({ k: "h", x: Math.random() * innerWidth, y: innerHeight + 20, vx: 0, vy: -1 - Math.random() * 1.5, life: 600, color: pick(["#ff6fa5", "#f6c453", "#b794ff"]), r: 5 + Math.random() * 8 });
+            bus.bits = bus.bits.filter((p) => p.life > 0 && p.y < innerHeight + 40 && p.y > -80).slice(-900);
+            bus.bits.forEach((p) => {
+                p.life--;
+                p.x += p.vx;
+                p.y += p.vy;
+                const ctx = p.k === "c" ? f : b;
+                ctx.globalAlpha = Math.min(1, p.life / 40);
+                ctx.fillStyle = p.color;
+                if (p.k === "c") {
+                    p.vy += .18;
+                    p.vx *= .97;
+                    p.vy *= .98;
+                    p.spin += .2;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.spin);
+                    ctx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r * .55 * Math.abs(Math.cos(p.spin)) + 1);
+                    ctx.restore();
+                }
+                else if (p.k === "f") {
+                    p.vy += .035;
+                    p.vx *= .97;
+                    p.vy *= .97;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, 7);
+                    ctx.fill();
+                }
+                else {
+                    p.x += Math.sin((frame + p.r * 20) / 30) * .6;
+                    heart(ctx, p.x, p.y, p.r);
+                }
+            });
+            raf = requestAnimationFrame(tick);
+        };
+        tick();
+        return () => { cancelAnimationFrame(raf); removeEventListener("resize", size); };
+    }, []);
+    return React.createElement(React.Fragment, null,
+        React.createElement("canvas", { ref: back, className: "fx back" }),
+        React.createElement("canvas", { ref: front, className: "fx front" }));
+}
+/* Shared pieces */
+function Balloons({ colors, count = 10 }) {
+    return Array.from({ length: count }, (_, i) => {
+        const c = colors[i % colors.length];
+        return React.createElement("span", { key: i, className: "balloon", style: { left: `${(i * 97 / count) + 1}%`, background: `radial-gradient(circle at 35% 30%, ${c}, ${c}99 70%, ${c}55)`,
+                animationDuration: `${11 + (i * 7) % 9}s`, animationDelay: `-${(i * 5.3) % 14}s`, scale: String(.7 + (i % 3) * .2) } });
+    });
+}
+function Cake({ giant }) {
+    const [out, setOut] = useState(false);
+    const blow = () => { setOut(!out); if (!out)
+        confetti(.5, .45, 110, giant ? GOLD : PARTY); };
+    return (React.createElement("div", { className: "flex flex-col items-center gap-3" },
+        React.createElement("button", { className: `cake ${giant ? "giant gold" : ""} ${out ? "out" : ""}`, onClick: blow, "aria-label": out ? "Light the candles again" : "Blow out the candles" },
+            React.createElement("span", { className: "candles" }, Array.from({ length: giant ? 7 : 5 }, (_, i) => React.createElement("span", { key: i, className: "candle" },
+                React.createElement("span", { className: "flame", style: { animationDelay: `${i * .07}s` } })))),
+            React.createElement("span", { className: "tier t1" }),
+            React.createElement("span", { className: "tier t2" }),
+            giant && React.createElement("span", { className: "tier t3" }),
+            React.createElement("span", { className: "plate" })),
+        React.createElement("p", { className: "note", "aria-live": "polite" }, out ? "Wish made ✨ Tap to light them again" : "Make a wish, then tap the cake 🕯️")));
+}
+const rise = (delay) => ({ initial: { opacity: 0, y: 30 }, animate: { opacity: 1, y: 0 }, transition: { delay, duration: .7 } });
+/* Slides */
+function Welcome({ onOpen }) {
+    const [open, setOpen] = useState(false);
+    const timer = useRef(null);
+    useEffect(() => () => clearTimeout(timer.current), []);
+    const go = () => {
+        if (open)
+            return;
+        setOpen(true);
+        confetti(.5, .48, 220);
+        timer.current = setTimeout(onOpen, 1500);
+    };
+    return (React.createElement("div", { className: "slide" },
+        React.createElement(M.h1, { className: "title shimmer", ...rise(.1) }, "Hey Brother! \u2764\uFE0F"),
+        React.createElement(M.p, { className: "sub", ...rise(.3) }, "I Have a Special Surprise For You..."),
+        React.createElement(M.div, { ...rise(.5) },
+            React.createElement("div", { className: `scene ${open ? "open" : ""}`, onClick: go },
+                React.createElement("div", { className: "floaty" },
+                    React.createElement("div", { className: "cube" },
+                        [1, 2, 3, 4, 5].map((n) => React.createElement("div", { key: n, className: `face f${n}` })),
+                        React.createElement("div", { className: "lid" },
+                            React.createElement("i", null),
+                            React.createElement("i", null),
+                            React.createElement("i", null),
+                            React.createElement("i", null),
+                            React.createElement("b", null),
+                            React.createElement("div", { className: "bow" },
+                                React.createElement("span", null),
+                                React.createElement("span", null))))),
+                React.createElement("div", { className: "beam" }))),
+        React.createElement("button", { className: "glow-btn", onClick: go, disabled: open }, "Open Your Surprise \uD83C\uDF81"),
+        React.createElement("p", { className: "note" }, "Turn your sound on \uD83D\uDD0A")));
+}
+function Celebration() {
+    return (React.createElement("div", { className: "slide" },
+        React.createElement(Balloons, { colors: ["#8b5cf6", "#f6c453", "#ec4899", "#38bdf8"] }),
+        React.createElement(M.p, { className: "script", ...rise(.1) }, "It's your day!"),
+        React.createElement(M.h1, { className: "title shimmer", initial: { scale: .4, opacity: 0 }, animate: { scale: 1, opacity: 1 }, transition: { type: "spring", stiffness: 130, damping: 10 } }, "HAPPY BIRTHDAY BRO!"),
+        React.createElement(M.div, { ...rise(.4) },
+            React.createElement(Cake, null)),
+        React.createElement(M.p, { className: "glass message", ...rise(.7) }, "Today is all about you! May your life always be filled with happiness, success, laughter and endless blessings.")));
+}
+const shrink = (file) => new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+        const k = Math.min(1, 800 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+        c.width = img.width * k;
+        c.height = img.height * k;
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        resolve(c.toDataURL("image/jpeg", .82));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("unreadable")); };
+    img.src = url;
+});
+function Memories({ photos, setPhotos, error, setError, onNext }) {
+    const input = useRef(null), slot = useRef(0);
+    const choose = (i) => { slot.current = i; input.current.click(); };
+    const add = async (e) => {
+        const files = Array.from(e.target.files);
+        e.target.value = "";
+        const next = [...photos];
+        let at = slot.current, failed = 0;
+        for (const file of files.slice(0, 5)) {
+            try {
+                next[at] = await shrink(file);
+                const free = next.findIndex((p, i) => i > at && !p);
+                if (free < 0)
+                    break;
+                at = free;
+            }
+            catch (err) {
+                failed++;
+            }
+        }
+        setError(failed ? "That picture couldn't be read. Try a JPG or PNG." : "");
+        setPhotos(next);
+    };
+    return (React.createElement("div", { className: "slide" },
+        React.createElement(M.h1, { className: "title", style: { fontSize: "clamp(1.8rem,6vw,3rem)" }, ...rise(.1) },
+            "My Brother, ",
+            React.createElement("span", { className: "shimmer" }, "My Blessing")),
+        React.createElement("div", { className: "lights" }, Array.from({ length: 14 }, (_, i) => React.createElement("i", { key: i, style: { animationDelay: `${i * .2}s` } }))),
+        React.createElement("div", { className: "gallery" }, CAPTIONS.map((cap, i) => (React.createElement(M.div, { key: i, initial: { opacity: 0, y: -40, rotateY: 70 }, animate: { opacity: 1, y: 0, rotateY: 0 }, transition: { delay: .15 * i, type: "spring" } },
+            React.createElement("div", { className: "polaroid", style: { "--r": `${[-6, 4, -2, 6, -4][i]}deg` } },
+                React.createElement("button", { className: "shot", onClick: () => choose(i), "aria-label": `${photos[i] ? "Change" : "Add"} photo ${i + 1}` }, photos[i] ? React.createElement("img", { src: photos[i], alt: `Brother, memory ${i + 1}` }) : React.createElement(React.Fragment, null,
+                    icon("ImagePlus", "＋"),
+                    React.createElement("span", null, "Add photo"))),
+                React.createElement("div", { className: "cap" }, cap),
+                photos[i] && React.createElement("button", { className: "remove", "aria-label": `Remove photo ${i + 1}`, onClick: () => { const n = [...photos]; n[i] = null; setPhotos(n); } }, icon("X", "×"))))))),
+        React.createElement("input", { ref: input, type: "file", accept: "image/*", multiple: true, hidden: true, onChange: add }),
+        error && React.createElement("p", { className: "note", role: "alert" }, error),
+        React.createElement(M.p, { className: "glass message", ...rise(.6) }, "You're not just my brother, you're my forever friend, my support system and one of the biggest blessings in my life. No matter how much we fight or tease each other, you'll always have a special place in my heart. Love you, bro!"),
+        React.createElement("button", { className: "glow-btn", onClick: onNext }, "One Last Surprise \u2728")));
+}
+function Finale({ onRestart }) {
+    useEffect(() => { confetti(.2, .5, 120, GOLD); confetti(.8, .5, 120, GOLD); }, []);
+    return (React.createElement("div", { className: "slide" },
+        React.createElement(Balloons, { colors: ["#f6c453", "#e0a526", "#6d28d9"], count: 6 }),
+        React.createElement(M.h1, { className: "title shimmer", initial: { opacity: 0, scale: 1.6 }, animate: { opacity: 1, scale: 1 }, transition: { duration: 1 } }, "HAPPY BIRTHDAY, MY BROTHER!"),
+        React.createElement(M.div, { initial: { opacity: 0, y: 120, rotateX: 45 }, animate: { opacity: 1, y: 0, rotateX: 0 }, transition: { delay: .4, type: "spring", damping: 12 } },
+            React.createElement(Cake, { giant: true })),
+        React.createElement(M.p, { className: "glass message", ...rise(.9) }, "May Allah bless you with a long, happy and successful life. May all your dreams come true. Keep smiling and shining always. Love you, bro! \u2764\uFE0F"),
+        React.createElement("button", { className: "glow-btn", onClick: onRestart }, "Celebrate Again \uD83C\uDF8A")));
+}
+/* App */
+const slideMotion = {
+    enter: (d) => ({ opacity: 0, x: d * 120, scale: .92, rotateY: d * 12, filter: "blur(10px)" }),
+    center: { opacity: 1, x: 0, scale: 1, rotateY: 0, filter: "blur(0px)" },
+    exit: (d) => ({ opacity: 0, x: d * -120, scale: 1.08, rotateY: d * -12, filter: "blur(10px)" }),
+};
+const loadPhotos = () => {
+    let saved = [];
+    try {
+        saved = JSON.parse(localStorage.getItem("bro-photos")) || [];
+    }
+    catch (e) { }
+    return CAPTIONS.map((_, i) => saved[i] || PHOTOS[i] || null);
+};
+function App({ start }) {
+    const [[slide, dir], setState] = useState([start, 1]);
+    const [muted, setMuted] = useState(false);
+    const [playing, setPlaying] = useState(false);
+    const [photos, setPhotos] = useState(loadPhotos);
+    const [error, setError] = useState("");
+    const stage = useRef(null), touch = useRef(null), at = useRef(slide);
+    at.current = slide;
+    const go = (n) => {
+        if (n < 0 || n > 3 || n === at.current)
+            return;
+        setState([n, n > at.current ? 1 : -1]);
+        if (stage.current)
+            stage.current.scrollTop = 0;
+    };
+    const play = () => { music.start(muted); setPlaying(true); };
+    const toggle = () => {
+        if (!playing) {
+            music.start(false);
+            setPlaying(true);
+            setMuted(false);
+            return;
+        }
+        music.mute(!muted);
+        setMuted(!muted);
+    };
+    useEffect(() => {
+        const key = (e) => { if (e.key === "ArrowRight")
+            go(at.current + 1); if (e.key === "ArrowLeft")
+            go(at.current - 1); };
+        addEventListener("keydown", key);
+        return () => removeEventListener("keydown", key);
+    }, []);
+    useEffect(() => {
+        try {
+            localStorage.setItem("bro-photos", JSON.stringify(photos.map((p) => (p && p.startsWith("data:") ? p : null))));
+        }
+        catch (e) {
+            setError("Photos are showing, but this browser couldn't save them for next time.");
+        }
+    }, [photos]);
+    const views = [
+        React.createElement(Welcome, { onOpen: () => go(1) }),
+        React.createElement(Celebration, null),
+        React.createElement(Memories, { photos: photos, setPhotos: setPhotos, error: error, setError: setError, onNext: () => go(3) }),
+        React.createElement(Finale, { onRestart: () => go(0) }),
+    ];
+    const sounding = playing && !muted;
+    return (React.createElement("div", { className: "app", onClickCapture: (e) => { if (!playing && !e.target.closest("[data-sound]"))
+            play(); }, onTouchStart: (e) => { touch.current = [e.touches[0].clientX, e.touches[0].clientY]; }, onTouchEnd: (e) => {
+            if (!touch.current)
+                return;
+            const dx = e.changedTouches[0].clientX - touch.current[0], dy = e.changedTouches[0].clientY - touch.current[1];
+            if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6)
+                go(at.current + (dx < 0 ? 1 : -1));
+        } },
+        [0, 1, 2, 3].map((i) => React.createElement("div", { key: i, className: `bg bg${i} ${i === slide ? "on" : ""}` })),
+        React.createElement(Effects, { slide: slide }),
+        React.createElement("div", { className: "count" },
+            slide + 1,
+            " / 4"),
+        React.createElement("button", { "data-sound": true, className: "round mute", onClick: toggle, "aria-label": sounding ? "Mute music" : "Play music" }, sounding ? icon("Volume2", "🔊") : icon("VolumeX", "🔇")),
+        React.createElement("main", { ref: stage, className: "stage", style: { perspective: 1400 } },
+            React.createElement(Presence, { mode: "wait", custom: dir },
+                React.createElement(M.div, { key: slide, custom: dir, variants: slideMotion, initial: "enter", animate: "center", exit: "exit", transition: { duration: .55, ease: "easeInOut" }, className: "min-h-full h-full" }, views[slide]))),
+        React.createElement("nav", { className: "nav", "aria-label": "Slides" },
+            React.createElement("button", { className: "round", onClick: () => go(slide - 1), disabled: slide === 0, "aria-label": "Previous slide" }, icon("ChevronLeft", "‹")),
+            React.createElement("div", { className: "dots" }, [0, 1, 2, 3].map((i) => React.createElement("button", { key: i, className: `dot ${i === slide ? "on" : i < slide ? "done" : ""}`, onClick: () => go(i), "aria-label": `Slide ${i + 1}`, "aria-current": i === slide },
+                React.createElement("i", null)))),
+            React.createElement("button", { className: "round", onClick: () => go(slide + 1), disabled: slide === 3, "aria-label": "Next slide" }, icon("ChevronRight", "›")))));
+}
+const boot = (data) => ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App, { start: data?.slide || 0 }));
+boot(window.claude?.hot?.data);
+</script>
+</body>
+</html>
